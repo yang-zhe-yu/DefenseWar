@@ -33,15 +33,15 @@ bool Game() {
     return false;
 }
 int main() {
-	S("chcp 65001 >nul");
     SetConsoleCursorInfo(H,&info); S("color F0");
+    S("chcp 65001 >nul");
     cout<<"\n\t\t\t\t\t游戏规则：\n";
     cout<<"\t  保护所有行的生命值（右侧敌人 ），避免70%生命的命值归 0。";
     cout<<"\n\t  使用↑和↓控制<在10行之间切换，选中你要操作的行。";
     cout<<"\n\t  选中目标行后，按空格攻击，会攻击该行最右侧的敌人";
 	cout<<"\n\t  敌人开始，降低其强度（颜色变浅），直到敌人消失。";
     cout<<"\n\t  当敌人到每行最右边时，会根据敌人强度削减对应行的生命值。";
-    cout<<"\n\t  共250发子弹，节约使用。\n\t\t";
+    cout<<"\n\t  共250发子弹，节约使用。Q键暂停，任意键继续\n\t\t";
     S("pause"); S("mode con cols=87 lines=12"); S("color 0F");
     for (int i=0;i<L;i++)
     	for (int j=0;j<C;j++) a[i]=a[i]+"0";
@@ -71,6 +71,9 @@ int main() {
    	 		char k=_getch();
    	 	  	if (k==72&&x>0) x--;
      	  	if (k==80&&x<L-1) x++;
+     	  	if (k=='Q'||k=='q') {
+     	  		S("cls"); S("pause");
+			}
 			if (k==' '&&d>0) {
 				d--; for (int i=C*2-2;i>=0;i--) pos(i,x+1),cp(6,"--");
 				for (short i=C-1;i>=0;i--)
@@ -80,4 +83,5 @@ int main() {
     }
     S("cls"); Set(R);
     cout<<"\n\n\n\t\t游戏结束\n\t  成绩："<<(time(NULL)-start)*1.0<<"秒";
+    S("pause");
 }
